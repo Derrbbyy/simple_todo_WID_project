@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do with IDs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-800 min-h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-md bg-white p-6 rounded-xl shadow-lg">
+    <h1 class="text-2xl font-bold text-center mb-4">To-Do List</h1>
+
+    <!-- Input -->
+    <form id="todoForm" class="flex mb-4">
+      <input id="taskInput" type="text" placeholder="Enter a task"
+        class="flex-1 border border-gray-300 rounded-l-lg px-3 py-2 focus:outline-none" required>
+      <button type="submit" 
+        class="bg-orange-500 text-white px-4 py-2 rounded-r-lg hover:bg-blue-600 font-bold">
+        ADD
+      </button>
+    </form>
+
+    <!-- ONE Task layout (reused for all tasks) -->
+    <ul id="taskList" class="space-y-2">
+      <li id="taskItem" class="hidden flex justify-between items-center bg-gray-50 p-3 rounded-lg shadow">
+        <span id="taskText">Sample Task</span>
+        <div>
+          <button id="completeBtn" class="text-green-600 mr-2">completed✔</button>
+          <button id="editBtn" class="text-blue-600 mr-2">edit ✏</button>
+          <button id="deleteBtn" class="text-red-600">delete🗑</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    const form = document.getElementById("todoForm");
+    const taskInput = document.getElementById("taskInput");
+
+    // Grab template items
+    const taskItem = document.getElementById("taskItem");
+    const taskText = document.getElementById("taskText");
+    const completeBtn = document.getElementById("completeBtn");
+    const editBtn = document.getElementById("editBtn");
+    const deleteBtn = document.getElementById("deleteBtn");
+
+    // Add Task (just shows the hidden li and sets text)
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (taskInput.value.trim() === "") return;
+
+      taskText.textContent = taskInput.value;
+      taskItem.classList.remove("hidden"); // show task
+      taskInput.value = ""; // clear input
+    });
+
+    // Complete button
+    completeBtn.onclick = function () {
+      taskText.classList.toggle("line-through");
+      taskText.classList.toggle("text-gray-400");
+    };
+
+    // Edit button
+    editBtn.onclick = function () {
+      const newText = prompt("Edit task:", taskText.textContent);
+      if (newText) taskText.textContent = newText;
+    };
+
+    // Delete button
+    deleteBtn.onclick = function () {
+      taskItem.classList.add("hidden"); // hide again
+    };
+  </script>
+</body>
+</html>
